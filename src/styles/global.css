@@ -1,0 +1,240 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("/fonts/bricolage-grotesque-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Bricolage Grotesque";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("/fonts/bricolage-grotesque-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Nunito";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("/fonts/nunito-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Nunito";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("/fonts/nunito-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: "Nunito", system-ui, -apple-system, sans-serif;
+    background-color: #FFFFFF;
+    color: #1F1D1B;
+  }
+
+  ::selection {
+    background-color: #F5B700;
+    color: #1F1D1B;
+  }
+
+  a,
+  button,
+  summary {
+    text-underline-offset: 3px;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  summary:focus-visible {
+    outline: 2px solid #2D6A1E;
+    outline-offset: 2px;
+  }
+
+  .dark-surface a:focus-visible,
+  .dark-surface button:focus-visible {
+    outline-color: #F5B700;
+  }
+
+  .font-display {
+    font-family: "Bricolage Grotesque", sans-serif;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p,
+  dd,
+  li,
+  figcaption {
+    text-wrap: pretty;
+  }
+
+  @keyframes heroEnter {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes panelEnter {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes peekSway {
+    0%,
+    100% {
+      transform: rotate(-0.7deg) scaleY(1);
+    }
+    50% {
+      transform: rotate(0.7deg) scaleY(1.018);
+    }
+  }
+
+  @keyframes bubbleNudge {
+    0%,
+    70%,
+    100% {
+      transform: translateY(0);
+    }
+    80% {
+      transform: translateY(-3px);
+    }
+    90% {
+      transform: translateY(0);
+    }
+  }
+
+  .motion-hero {
+    animation: heroEnter 480ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .motion-hero-media {
+    animation: heroEnter 560ms 80ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .motion-peek {
+    transform-origin: bottom center;
+    animation: peekSway 3.6s ease-in-out infinite;
+  }
+
+  .motion-bubble-nudge {
+    animation: bubbleNudge 3.2s ease-in-out infinite;
+  }
+
+  @keyframes brushDraw {
+    from {
+      stroke-dashoffset: 260;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes sunRise {
+    from {
+      opacity: 0;
+      transform: scale(0.84) translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+  }
+
+  .motion-brush-draw {
+    stroke-dasharray: 260;
+    stroke-dashoffset: 260;
+    animation: brushDraw 1.15s 160ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .motion-sun-rise {
+    transform-origin: bottom center;
+    animation: sunRise 750ms 120ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  @keyframes storyFade {
+    from {
+      opacity: 0;
+      transform: translateY(8px) scale(0.985);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  .story-scene-active {
+    animation: storyFade 300ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .motion-panel {
+    animation: panelEnter 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .sketchbook-paper {
+    background-color: #F7FBF4;
+    background-image: radial-gradient(#CFE0C3 1.15px, transparent 1.15px);
+    background-size: 22px 22px;
+  }
+
+  .seigaiha-paper {
+    background-color: #F7FBF4;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='32' viewBox='0 0 64 32'%3E%3Cg fill='none' stroke='%232D6A1E' stroke-opacity='0.035' stroke-width='1'%3E%3Ccircle cx='32' cy='32' r='28'/%3E%3Ccircle cx='32' cy='32' r='20'/%3E%3Ccircle cx='32' cy='32' r='12'/%3E%3Ccircle cx='0' cy='32' r='28'/%3E%3Ccircle cx='0' cy='32' r='20'/%3E%3Ccircle cx='0' cy='32' r='12'/%3E%3Ccircle cx='64' cy='32' r='28'/%3E%3Ccircle cx='64' cy='32' r='20'/%3E%3Ccircle cx='64' cy='32' r='12'/%3E%3Ccircle cx='32' cy='0' r='28'/%3E%3Ccircle cx='32' cy='0' r='20'/%3E%3Ccircle cx='32' cy='0' r='12'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 96px 48px;
+  }
+
+  details[open] .faq-answer {
+    animation: panelEnter 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    .motion-hero,
+    .motion-hero-media,
+    .motion-peek,
+    .motion-bubble-nudge,
+    .motion-brush-draw,
+    .motion-sun-rise,
+    .story-scene-active,
+    .motion-panel,
+    details[open] .faq-answer {
+      animation: none;
+    }
+    .motion-brush-draw {
+      stroke-dashoffset: 0;
+    }
+  }
+}
+
+details > summary {
+  list-style: none;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}

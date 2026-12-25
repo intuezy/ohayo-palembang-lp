@@ -1,0 +1,1593 @@
+---
+import '../styles/global.css';
+
+const WA_DEMANG = '6281275776900';
+const WA_MAYOR = '6282183053800';
+const TEL_DEMANG = '+6281275776900';
+const TEL_MAYOR = '+6282183053800';
+
+const waUrl = (msg: string, phone = WA_DEMANG) =>
+  `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`;
+
+const primaryCtaHref = waUrl(
+  'Halo Kak Admin Ohayo Lukis Palembang, saya mau jadwalkan sesi COBA GRATIS untuk anak saya.'
+);
+
+const pillars = [
+  {
+    label: '325+ Center · 90 Kota',
+    detail: 'Jaringan sekolah lukis nasional sejak 2005 dengan Training Guru Nasional rutin',
+    accent: 'text-[#2D6A1E]',
+  },
+  {
+    label: 'Kurikulum Jepang',
+    detail: 'Berijazah internasional tertulis dari Ryoma College Jepang',
+    accent: 'text-[#0369A1]',
+  },
+  {
+    label: 'Study Trip 5 Negara',
+    detail: 'Acara tahunan, pameran karya, & kompetisi tingkat internasional',
+    accent: 'text-[#AD1457]',
+  },
+  {
+    label: '35× TV Nasional',
+    detail: 'Prestasi siswa & jalur lanjutan ke GAKKŌ Digital Art & Animation',
+    accent: 'text-[#C43E18]',
+  },
+];
+
+const classes = [
+  {
+    id: 'crayon',
+    age: 'Usia Dini & SD Awal',
+    title: 'Kelas Crayon & Oil Pastel',
+    borderColor: 'border-[#E9C9BC]',
+    shadowColor: 'shadow-[0_6px_0_0_#F2D8CD]',
+    accentText: 'text-[#C43E18]',
+    summary:
+      'Anak belajar memadukan warna cerah, membentuk objek sehari-hari, dan menyelesaikan satu karya utuh di setiap pertemuan.',
+    highlights: [
+      'Teknik gradasi warna & pencahayaan dasar',
+      'Melatih motorik halus, kesabaran, dan fokus',
+    ],
+    waMsg: 'Halo Kak Admin Ohayo Palembang, saya mau jadwalkan COBA GRATIS Kelas Crayon untuk anak saya.',
+  },
+  {
+    id: 'manga',
+    age: 'SD Besar, SMP & Remaja',
+    title: 'Kelas Manga & Ilustrasi Karakter',
+    borderColor: 'border-[#C5E0F5]',
+    shadowColor: 'shadow-[0_6px_0_0_#D8ECFA]',
+    accentText: 'text-[#0369A1]',
+    summary:
+      'Hobi menggambar anime atau komik diarahkan ke proporsi wajah, ekspresi karakter, dan teknik garis yang rapi.',
+    highlights: [
+      'Mendalami Manga Jepang, Manga Korea, proporsi tubuh, & teknik inking',
+      'Tersedia jalur lanjutan program GAKKŌ (Digital Art, 3D Pen & Animasi)',
+    ],
+    waMsg: 'Halo Kak Admin Ohayo Palembang, saya mau jadwalkan COBA GRATIS Kelas Manga untuk anak saya.',
+  },
+  {
+    id: 'kanvas',
+    age: 'SD, SMP & SMA',
+    title: 'Kelas Kanvas (Cat Akrilik / Air)',
+    borderColor: 'border-[#C6DFC0]',
+    shadowColor: 'shadow-[0_6px_0_0_#D9EDD4]',
+    accentText: 'text-[#2D6A1E]',
+    summary:
+      'Saatnya anak bereksperimen dengan kuas, palet cat akrilik atau air, dan komposisi lukisan untuk dipajang di rumah.',
+    highlights: [
+      'Pencampuran warna langsung di palet & kanvas',
+      'Setiap karya selesai bisa langsung dibawa pulang',
+    ],
+    waMsg: 'Halo Kak Admin Ohayo Palembang, saya mau jadwalkan COBA GRATIS Kelas Kanvas untuk anak saya.',
+  },
+  {
+    id: 'fashion',
+    age: 'Remaja SMP, SMA & Peminat Desain',
+    title: 'Kelas Fashion Design',
+    borderColor: 'border-[#ECC6D9]',
+    shadowColor: 'shadow-[0_6px_0_0_#F7DCE9]',
+    accentText: 'text-[#AD1457]',
+    summary:
+      'Cocok untuk remaja yang suka merancang busana, mulai dari menggambar figur model, detail kain, sampai palet warna koleksi.',
+    highlights: [
+      'Menggambar figur model & siluet pakaian proporsional',
+      'Menyusun kumpulan sketsa awal untuk minat di bidang desain',
+    ],
+    waMsg: 'Halo Kak Admin Ohayo Palembang, saya mau jadwalkan COBA GRATIS Kelas Fashion Design.',
+  },
+];
+
+const trialSteps = [
+  {
+    step: '01',
+    badgeBg: 'bg-[#2D6A1E]',
+    title: 'Pilih Center Palembang via WhatsApp',
+    desc: 'Hubungi admin Center Demang atau Mayor Ruslan untuk memilih hari dan jam yang cocok dengan jadwal sekolah anak.',
+  },
+  {
+    step: '02',
+    badgeBg: 'bg-[#0369A1]',
+    title: 'Anak Merasakan Langsung Kelas Trial',
+    desc: 'Pengajar mendampingi anak menggambar sesuai minatnya dalam suasana studio yang santai untuk pemula.',
+  },
+  {
+    step: '03',
+    badgeBg: 'bg-[#AD1457]',
+    title: 'Putuskan Setelah Lihat Antusiasnya',
+    desc: 'Tidak perlu langsung daftar kelas reguler sebelum yakin. Lihat dulu apakah anak nyaman bersama teman dan pengajarnya.',
+  },
+];
+
+const levelSteps = [
+  {
+    level: 1,
+    tag: 'Level 1 · Garis & Warna',
+    tagColor: 'text-[#2D6A1E]',
+    barColor: 'bg-[#2D6A1E]',
+    borderColor: 'border-[#C6DFC0]',
+    shadowColor: 'shadow-[0_5px_0_0_#D9EDD4]',
+    minHeight: 'lg:min-h-[260px]',
+    title: 'Berani Membentuk & Mewarnai',
+    body: 'Dari corat-coret bebas di buku tulis, anak dibimbing lewat kurikulum Ryoma College Jepang agar menguasai garis dasar dan gradasi warna.',
+    skills: 'Motorik Halus · Keberanian Warna',
+  },
+  {
+    level: 2,
+    tag: 'Level 2 · Fokus & Proporsi',
+    tagColor: 'text-[#0369A1]',
+    barColor: 'bg-[#0369A1]',
+    borderColor: 'border-[#C5E0F5]',
+    shadowColor: 'shadow-[0_5px_0_0_#D8ECFA]',
+    minHeight: 'lg:min-h-[305px]',
+    title: 'Lebih Fokus & Sabar Berkarya',
+    body: 'Waktu luang anak terisi kegiatan tatap muka di Palembang yang melatih proporsi gambar, kesabaran, dan mengurangi kebiasaan menatap layar HP.',
+    skills: 'Fokus & Sabar · Proporsi Gambar',
+  },
+  {
+    level: 3,
+    tag: 'Level 3 · Pameran & GAKKŌ',
+    tagColor: 'text-[#AD1457]',
+    barColor: 'bg-[#AD1457]',
+    borderColor: 'border-[#ECC6D9]',
+    shadowColor: 'shadow-[0_5px_0_0_#F7DCE9]',
+    minHeight: 'lg:min-h-[350px]',
+    title: 'Punya Karya & Jalur Digital',
+    body: 'Setiap karya selesai bisa dibawa pulang, diikutkan lomba nasional hingga internasional, sampai berlanjut ke GAKKŌ Digital Art & Animation.',
+    skills: 'Percaya Diri · Portofolio & Sertifikat',
+  },
+];
+
+const centers = [
+  {
+    id: 'demang',
+    name: 'Center Demang',
+    area: 'Jl. Demang L. Daun No. 1782 (Simpang Polda / Lr. Lebak Pakis)',
+    phoneDisplay: '0812-7577-6900',
+    phoneTel: TEL_DEMANG,
+    waPhone: WA_DEMANG,
+    igHandle: '@ohayolukispalembang',
+    igUrl: 'https://www.instagram.com/ohayolukispalembang/',
+    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Ohayo+Drawing+School+Demang+Lebar+Daun+Palembang',
+  },
+  {
+    id: 'mayor',
+    name: 'Center Mayor Ruslan',
+    area: 'Ruko Eminence, Jl. Mayor Ruslan, 9 Ilir, Palembang',
+    phoneDisplay: '0821-8305-3800',
+    phoneTel: TEL_MAYOR,
+    waPhone: WA_MAYOR,
+    igHandle: '@ohayo.mayorruslan.palembang',
+    igUrl: 'https://www.instagram.com/ohayo.mayorruslan.palembang/',
+    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Ohayo+Drawing+School+Ruko+Eminence+Jl+Mayor+Ruslan+9+Ilir+Palembang',
+  },
+];
+
+const faqs = [
+  {
+    q: 'Apakah sesi Coba Gratis benar-benar tanpa biaya pendaftaran?',
+    a: 'Ya. Orang tua cukup menghubungi WhatsApp Center Demang atau Mayor Ruslan untuk menjadwalkan sesi Coba Gratis agar anak bisa merasakan suasana kelas lebih dulu.',
+  },
+  {
+    q: 'Apakah anak harus sudah bisa menggambar dulu sebelum ikut?',
+    a: 'Tidak perlu. Materi disusun bertahap untuk pemula maupun anak yang sudah gemar menggambar, dan pengajar kami rutin mengikuti Training Guru Nasional agar sabar mendampingi sejak pertemuan pertama.',
+  },
+  {
+    q: 'Mulai usia berapa anak bisa bergabung?',
+    a: 'Tersedia kelas mulai dari anak usia dini/TK & SD awal (Crayon), SD besar hingga remaja (Manga & Kanvas), sampai remaja SMP/SMA (Fashion Design).',
+  },
+  {
+    q: 'Apa keunggulan jaringan resmi Ohayo Drawing School di Palembang?',
+    a: 'Selain belajar tatap muka di Center Demang atau Mayor Ruslan, siswa Palembang terhubung dengan jaringan 325+ center di 90 kota di Indonesia, berijazah internasional Ryoma College Jepang, serta punya akses event tahunan hingga GAKKŌ Digital Art & Animation.',
+  },
+];
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ohayo Drawing School Palembang | Kelas Gambar &amp; Manga Anak (Coba Gratis)</title>
+    <meta
+      name="description"
+      content="Bagian dari jaringan 325+ center Ohayo Drawing School sejak 2005. Hadir di Demang & Mayor Ruslan Palembang dengan kurikulum Ryoma College Jepang. Daftar Coba Gratis."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:title" content="Ohayo Drawing School Palembang | Kelas Gambar &amp; Manga Anak" />
+    <meta
+      property="og:description"
+      content="Salurkan bakat gambar & manga anak di Center Demang & Mayor Ruslan Palembang. Kurikulum Ryoma College Jepang, tersedia sesi Coba Gratis."
+    />
+    <meta property="og:image" content="/images/ohayo-hero.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/bricolage-grotesque-latin.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/nunito-latin.woff2" crossorigin />
+  </head>
+
+  <body class="bg-[#FFFFFF] text-[#1F1D1B] antialiased pb-24 md:pb-0">
+    <a
+      href="#top"
+      class="fixed top-2 left-2 z-50 -translate-y-24 rounded-md bg-[#2D6A1E] px-3 py-2 text-xs font-bold text-white transition-transform focus:translate-y-0"
+    >
+      Lewati ke konten utama
+    </a>
+
+    <!-- Floating Sketchbook Pill Navbar -->
+    <header class="pointer-events-none fixed inset-x-0 top-3 z-40 px-4 sm:px-6">
+      <div
+        data-impeccable-ignore="hard-offset-shadow"
+        class="pointer-events-auto mx-auto flex max-w-5xl items-center justify-between gap-3 rounded-2xl border-2 border-[#D2DFC9] bg-[#FFFFFF]/95 px-4 py-2 shadow-[0_4px_0_0_#D8E4CF] backdrop-blur-sm"
+      >
+        <a href="#top" class="flex min-w-0 items-center gap-3">
+          <span class="shrink-0 leading-none select-none" aria-hidden="true">
+            <span class="font-display inline-flex items-baseline text-2xl font-extrabold tracking-tight sm:text-[1.7rem]">
+              <span class="text-[#0369A1]">o</span>
+              <span class="text-[#B45309]">h</span>
+              <span class="text-[#D81B60]">a</span>
+              <span class="text-[#2D6A1E]">y</span>
+              <span class="text-[#C43E18]">o</span>
+            </span>
+            <span class="block text-xs font-extrabold tracking-tight">
+              <span class="text-[#0369A1]">Drawing</span>{' '}
+              <span class="text-[#D81B60]">School</span>
+            </span>
+          </span>
+          <span class="min-w-0 border-l border-[#DDE6D5] pl-3 leading-tight">
+            <span class="font-display block truncate text-sm font-extrabold tracking-tight text-[#1F1D1B] sm:text-base">
+              Palembang
+            </span>
+            <span class="block text-xs font-semibold text-[#57534E]">
+              <span class="sm:hidden">Demang &amp; Mayor Ruslan</span>
+              <span class="hidden sm:inline">Center Demang &amp; Mayor Ruslan</span>
+            </span>
+          </span>
+        </a>
+
+        <nav aria-label="Navigasi utama" class="hidden items-center gap-6 text-sm font-medium text-[#57534E] md:flex">
+          <a href="#kelas" data-nav-link="classes" class="inline-flex min-h-[44px] items-center transition hover:text-[#1F1D1B]">
+            Pilihan Kelas
+          </a>
+          <a href="#coba-gratis" data-nav-link="trial_flow" class="inline-flex min-h-[44px] items-center transition hover:text-[#1F1D1B]">
+            Alur Coba Gratis
+          </a>
+          <a href="#center" data-nav-link="centers" class="inline-flex min-h-[44px] items-center transition hover:text-[#1F1D1B]">
+            Center Palembang
+          </a>
+          <a href="#faq" data-nav-link="faq" class="inline-flex min-h-[44px] items-center transition hover:text-[#1F1D1B]">
+            FAQ
+          </a>
+        </nav>
+
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-label="Buka menu navigasi"
+          class="inline-flex min-h-[44px] min-w-[44px] shrink-0 cursor-pointer items-center justify-center rounded-xl border-2 border-[#D2DFC9] bg-white text-[#1F1D1B] transition hover:bg-[#F0F7EC] md:hidden"
+        >
+          <svg id="mobile-menu-icon-open" class="h-5 w-5" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M3.5 6h13M3.5 10h13M3.5 14h13" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+          </svg>
+          <svg id="mobile-menu-icon-close" class="hidden h-5 w-5" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+          </svg>
+        </button>
+
+        <a
+          href={primaryCtaHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-wa-dynamic="true"
+          data-wa-msg="Halo Kak Admin Ohayo Lukis Palembang, saya mau jadwalkan sesi COBA GRATIS untuk anak saya."
+          data-track-cta="header_trial_wa"
+          class="hidden min-h-[44px] shrink-0 items-center rounded-xl bg-[#2D6A1E] px-4 text-sm font-bold text-white shadow-[0_3px_0_0_#1D4713] transition hover:bg-[#225216] active:translate-y-0.5 active:shadow-none md:inline-flex"
+        >
+          Coba Gratis
+        </a>
+      </div>
+
+      <!-- Mobile Sketchbook Dropdown Menu -->
+      <nav
+        id="mobile-menu"
+        aria-label="Menu navigasi seluler"
+        data-impeccable-ignore="hard-offset-shadow"
+        class="pointer-events-auto mx-auto mt-2 hidden max-w-5xl rounded-2xl border-2 border-[#D2DFC9] bg-[#FFFFFF]/95 p-3 shadow-[0_4px_0_0_#D8E4CF] backdrop-blur-sm md:hidden"
+      >
+        <div class="flex flex-col gap-1 text-sm font-bold text-[#1F1D1B]">
+          <a href="#kelas" class="mobile-menu-link flex min-h-[44px] items-center rounded-xl px-3 transition hover:bg-[#F0F7EC]">
+            Pilihan Kelas
+          </a>
+          <a href="#coba-gratis" class="mobile-menu-link flex min-h-[44px] items-center rounded-xl px-3 transition hover:bg-[#F0F7EC]">
+            Alur Coba Gratis
+          </a>
+          <a href="#center" class="mobile-menu-link flex min-h-[44px] items-center rounded-xl px-3 transition hover:bg-[#F0F7EC]">
+            Center Palembang
+          </a>
+          <a href="#faq" class="mobile-menu-link flex min-h-[44px] items-center rounded-xl px-3 transition hover:bg-[#F0F7EC]">
+            FAQ
+          </a>
+        </div>
+        <div class="mt-2 border-t border-[#E3ECD9] pt-2.5">
+          <a
+            href={primaryCtaHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-wa-dynamic="true"
+            data-wa-msg="Halo Kak Admin Ohayo Lukis Palembang, saya mau jadwalkan sesi COBA GRATIS untuk anak saya."
+            data-track-cta="mobile_menu_wa"
+            class="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-[#2D6A1E] px-4 py-2.5 text-sm font-bold text-white"
+          >
+            <svg class="h-4 w-4 shrink-0" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M13.5 7.75a5.5 5.5 0 0 1-8.1 4.85L2.5 13.5l.9-2.85A5.5 5.5 0 1 1 13.5 7.75Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>Jadwalkan Coba Gratis</span>
+          </a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="top">
+      <!-- SECTION 1: Hero — Peeking Mascot + Integrated Studio Card -->
+      <section data-track-section="hero" class="sketchbook-paper overflow-hidden border-b border-[#E3ECD9]">
+        <div class="mx-auto max-w-5xl px-4 pt-24 pb-6 sm:px-6 sm:pt-28 sm:pb-12">
+          <div class="grid gap-5 sm:gap-10 lg:grid-cols-12 lg:items-end">
+            <div class="motion-hero lg:col-span-6 lg:pb-2">
+              <h1 class="font-display relative z-10 text-balance text-[1.85rem] font-extrabold leading-[1.12] tracking-tight text-[#1F1D1B] sm:text-[2.75rem] lg:text-[3.1rem]">
+                Bimbing Hobi Gambar Anak Jadi{' '}
+                <span class="relative inline-block">
+                  Karya Nyata.
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 220 14"
+                    preserveAspectRatio="none"
+                    class="pointer-events-none absolute -bottom-2 left-0 -z-10 h-2.5 w-full text-[#F5B700]/65"
+                  >
+                    <path class="motion-brush-draw" d="M3 9 C 60 3, 150 3, 217 8" stroke="currentColor" stroke-width="6" stroke-linecap="round" fill="none" />
+                  </svg>
+                </span>
+              </h1>
+
+              <p class="mt-3 max-w-lg text-sm leading-relaxed text-[#57534E] sm:mt-4 sm:text-base">
+                Sekolah gambar berijazah Ryoma College Jepang (325+ center sejak 2005) di <strong class="text-[#2D6A1E]">Demang &amp; Mayor Ruslan, Palembang</strong>. Ajak anak mencoba <strong class="text-[#2D6A1E]">1 sesi Coba Gratis</strong> sebelum mendaftar.
+              </p>
+
+              <div class="mt-4 grid grid-cols-2 gap-2.5 sm:mt-6 sm:flex sm:flex-row sm:items-center sm:gap-3">
+                <a
+                  href={primaryCtaHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-impeccable-ignore="hard-offset-shadow"
+                  data-wa-dynamic="true"
+                  data-wa-msg="Halo Kak Admin Ohayo Lukis Palembang, saya mau jadwalkan sesi COBA GRATIS untuk anak saya."
+                  data-track-cta="hero_primary_wa"
+                  class="inline-flex min-h-[44px] items-center justify-center gap-1.5 whitespace-nowrap rounded-xl bg-[#2D6A1E] px-3 py-2.5 text-xs font-bold text-white shadow-[0_4px_0_0_#1D4713] transition-[background-color,transform,box-shadow] duration-150 ease-out hover:bg-[#225216] active:translate-y-0.5 active:shadow-none sm:min-h-[48px] sm:gap-2 sm:px-6 sm:py-3 sm:text-sm"
+                >
+                  <svg class="h-4 w-4 shrink-0" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M13.5 7.75a5.5 5.5 0 0 1-8.1 4.85L2.5 13.5l.9-2.85A5.5 5.5 0 1 1 13.5 7.75Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                  <span class="sm:hidden">Coba Gratis</span>
+                  <span class="hidden sm:inline">Daftar Kelas Coba Gratis</span>
+                </a>
+                <a
+                  href="#kelas"
+                  data-impeccable-ignore="hard-offset-shadow"
+                  data-track-cta="hero_secondary_classes"
+                  class="inline-flex min-h-[44px] items-center justify-center whitespace-nowrap rounded-xl border-2 border-[#D2DFC9] bg-white px-3 py-2.5 text-xs font-bold text-[#1F1D1B] shadow-[0_4px_0_0_#D8E4CF] transition-[background-color,transform,box-shadow] duration-150 ease-out hover:bg-[#F0F7EC] active:translate-y-0.5 active:shadow-none sm:min-h-[48px] sm:px-5 sm:py-3 sm:text-sm"
+                >
+                  Lihat Pilihan Kelas
+                </a>
+              </div>
+
+              <p class="mt-3 text-xs font-medium text-[#57534E]">
+                Pengajar bersertifikasi nasional · Konsultasi jadwal via WhatsApp
+              </p>
+            </div>
+
+            <!-- Right: Yoshiko & Dino Peeking Over the Studio Card -->
+            <div class="motion-hero-media mx-auto w-full max-w-[430px] lg:col-span-6 lg:max-w-none">
+              <div class="relative flex flex-col items-center">
+                <div class="mb-1 flex w-full items-center justify-between gap-2 px-2">
+                  <button
+                    id="mascot-bubble-btn"
+                    type="button"
+                    data-impeccable-ignore="hard-offset-shadow"
+                    class="motion-bubble-nudge inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-xl border-2 border-[#1F1D1B] bg-white px-3 py-1.5 text-xs font-extrabold text-[#1F1D1B] shadow-[0_3px_0_0_#D8E4CF] transition hover:bg-[#F4F9F0] active:translate-y-0.5 active:shadow-none"
+                  >
+                    <span id="mascot-bubble-text">Ohayo! Aku Yoshiko, yuk coba gratis</span>
+                    <svg class="h-3.5 w-3.5 shrink-0 text-[#2D6A1E]" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <path d="M8 2.5v2M13.5 8h-2M3.5 8h-2M11.9 4.1l-1.4 1.4M4.1 4.1l1.4 1.4M6.5 11.5l1-4.5 4.5 2-2.5 1-1 2.5-2-1Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </button>
+
+                  <div
+                    aria-label="Cap studio Ohayo sejak 2005"
+                    class="shrink-0 rotate-[4deg] rounded-sm border-2 border-[#C43E18] bg-white/95 px-2.5 py-2 text-center text-xs font-extrabold leading-none tracking-wider text-[#C43E18] select-none"
+                  >
+                    日本式 2005
+                  </div>
+                </div>
+
+                <div class="relative flex w-full justify-center">
+                  <!-- Ohayo Morning Sun soft arch -->
+                  <div
+                    aria-hidden="true"
+                    class="motion-sun-rise pointer-events-none absolute bottom-0 h-28 w-56 rounded-t-full bg-[#F5B700]/20 sm:h-44 sm:w-80"
+                  />
+                  <img
+                    id="mascot-img"
+                    src="/images/ohayo-peeking.webp"
+                    alt="Ilustrasi chibi Yoshiko memegang kuas dan maskot dino hijau mengintip di atas kartu studio Ohayo Palembang"
+                    width="760"
+                    height="482"
+                    fetchpriority="high"
+                    decoding="async"
+                    class="motion-peek relative z-10 -mb-[3px] mx-auto h-[172px] w-auto max-w-[290px] cursor-pointer object-contain object-bottom drop-shadow-[0_6px_10px_rgba(31,29,27,0.12)] transition-transform duration-150 hover:scale-[1.03] active:scale-[0.97] sm:h-[228px] sm:max-w-[370px]"
+                  />
+                </div>
+
+                <div
+                  data-impeccable-ignore="hard-offset-shadow"
+                  class="relative z-20 w-full rounded-2xl border-2 border-[#2D6A1E] bg-white p-4 shadow-[0_6px_0_0_#D8E4CF] sm:p-5"
+                >
+                  <p class="text-xs font-extrabold uppercase tracking-wider text-[#2D6A1E]">
+                    Pilih Center Palembang Terdekat
+                  </p>
+                  <div role="group" aria-label="Pilih center Ohayo Palembang" class="mt-2.5 grid grid-cols-2 gap-2">
+                    <button
+                      type="button"
+                      data-center-choice="demang"
+                      aria-pressed="true"
+                      class="min-h-[44px] cursor-pointer rounded-xl border-2 border-[#1F1D1B] bg-[#F5B700] px-3 py-2 text-left text-xs font-bold text-[#1F1D1B] shadow-[0_3px_0_0_#1F1D1B] transition"
+                    >
+                      <span class="block">Demang</span>
+                      <span class="block font-semibold">0812-7577-6900</span>
+                    </button>
+                    <button
+                      type="button"
+                      data-center-choice="mayor"
+                      aria-pressed="false"
+                      class="min-h-[44px] cursor-pointer rounded-xl border-2 border-[#D2DFC9] bg-white px-3 py-2 text-left text-xs font-bold text-[#1F1D1B] transition hover:bg-[#F0F7EC]"
+                    >
+                      <span class="block">Mayor Ruslan</span>
+                      <span class="block font-semibold opacity-80">0821-8305-3800</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: Ribbon Kredibilitas Brand Nasional Ohayo -->
+      <section data-track-section="credentials" class="border-b border-[#E3ECD9] bg-[#FFFFFF] py-8">
+        <div class="mx-auto max-w-5xl px-4 sm:px-6">
+          <dl class="grid grid-cols-2 gap-6 lg:grid-cols-4">
+            {
+              pillars.map((item) => (
+                <div>
+                  <dt class={`font-display text-base font-extrabold tracking-tight sm:text-xl ${item.accent}`}>
+                    {item.label}
+                  </dt>
+                  <dd class="mt-1 text-xs leading-relaxed text-[#57534E]">{item.detail}</dd>
+                </div>
+              ))
+            }
+          </dl>
+        </div>
+      </section>
+
+      <!-- SECTION 3: Paintbox Focus Stage -->
+      <section id="kelas" data-track-section="classes" class="scroll-mt-20 border-b border-[#E3ECD9] bg-[#FFFFFF] py-14">
+        <div class="mx-auto max-w-5xl px-4 sm:px-6">
+          <div class="max-w-2xl">
+            <h2 class="font-display text-balance text-3xl font-extrabold tracking-tight text-[#1F1D1B] sm:text-4xl">
+              Pilih Kelas Sesuai Usia &amp; Minat Anak
+            </h2>
+            <p class="mt-2 text-sm leading-relaxed text-[#57534E] sm:text-base">
+              Pilih kelas yang paling dekat dengan usia dan kesukaan anak, mulai dari krayon sampai manga dan sketsa busana.
+            </p>
+          </div>
+
+          <div
+            role="tablist"
+            aria-label="Pilihan kelas berdasarkan usia dan minat"
+            class="mt-8 grid grid-cols-2 gap-3 lg:grid-cols-4"
+          >
+            {
+              classes.map((cls, idx) => (
+                <button
+                  type="button"
+                  role="tab"
+                  id={`paint-tab-${cls.id}`}
+                  aria-controls={`paint-panel-${cls.id}`}
+                  aria-selected={idx === 0 ? 'true' : 'false'}
+                  tabindex={idx === 0 ? 0 : -1}
+                  data-paint-tab={cls.id}
+                  class={`min-h-[68px] cursor-pointer rounded-2xl border-2 p-3.5 text-left transition ${
+                    idx === 0
+                      ? 'border-[#C43E18] bg-[#FCE9E2] text-[#1F1D1B] shadow-[0_3px_0_0_#C43E18]'
+                      : 'border-[#E3ECD9] bg-[#FAFCF8] text-[#1F1D1B] hover:border-[#2D6A1E]/40 hover:bg-[#F0F7EC]'
+                  }`}
+                >
+                  <span class="block text-xs font-bold text-[#57534E]">
+                    {cls.age}
+                  </span>
+                  <span class="font-display mt-0.5 flex items-center gap-1.5 text-sm font-extrabold sm:text-base">
+                    {cls.id === 'crayon' && (
+                      <svg class="h-4 w-4 shrink-0" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                        <path d="M11.5 2.5 13.5 4.5 5 13H3v-2l8.5-8.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+                      </svg>
+                    )}
+                    {cls.id === 'manga' && (
+                      <svg class="h-4 w-4 shrink-0" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                        <path d="M8 2.5 12.5 9 8 13.5 3.5 9 8 2.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+                        <circle cx="8" cy="8.5" r="1" fill="currentColor" />
+                      </svg>
+                    )}
+                    {cls.id === 'kanvas' && (
+                      <svg class="h-4 w-4 shrink-0" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                        <path d="M12.5 2.5c-2.5 1.5-5 4-6.5 6.5-.8 1.3-2.5 1.5-3 3 1.5.5 3-.2 4-1.2 2.5-1.5 5-4 6.5-6.5l-1-1.8Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+                      </svg>
+                    )}
+                    {cls.id === 'fashion' && (
+                      <svg class="h-4 w-4 shrink-0" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                        <path d="M5.5 3.5 8 5l2.5-1.5L12 6l-1.5 1v6h-5V7L4 6l1.5-2.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+                      </svg>
+                    )}
+                    <span>{cls.title.replace('Kelas ', '')}</span>
+                  </span>
+                </button>
+              ))
+            }
+          </div>
+
+          <div class="mt-5">
+            {
+              classes.map((cls, idx) => (
+                <article
+                  role="tabpanel"
+                  id={`paint-panel-${cls.id}`}
+                  aria-labelledby={`paint-tab-${cls.id}`}
+                  data-paint-panel={cls.id}
+                  data-impeccable-ignore="hard-offset-shadow"
+                  class={`motion-panel flex min-h-[310px] items-center rounded-2xl border-2 sm:min-h-[250px] ${cls.borderColor} bg-[#FFFFFF] p-6 sm:p-8 ${cls.shadowColor} ${
+                    idx === 0 ? '' : 'hidden'
+                  }`}
+                >
+                  <div class="grid gap-8 lg:grid-cols-12 lg:items-center">
+                    <div class="lg:col-span-8">
+                      <p class={`text-xs font-extrabold uppercase tracking-wider ${cls.accentText}`}>
+                        {cls.age}
+                      </p>
+                      <h3 class="font-display mt-1.5 text-2xl font-extrabold text-[#1F1D1B] sm:text-3xl">
+                        {cls.title}
+                      </h3>
+                      <p class="mt-3 max-w-[60ch] text-sm leading-relaxed text-[#57534E] sm:text-base">
+                        {cls.summary}
+                      </p>
+                      <ul class="mt-4 list-disc space-y-1.5 pl-5 text-sm font-medium text-[#1F1D1B]">
+                        {cls.highlights.map((h) => (
+                          <li>{h}</li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <div class="border-t border-[#E3ECD9] pt-5 lg:col-span-4 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8">
+                      <p class="text-xs font-semibold text-[#57534E]">
+                        Tersedia sesi tatap muka di Center Demang &amp; Mayor Ruslan.
+                      </p>
+                      <a
+                        href={waUrl(cls.waMsg)}
+                        data-wa-dynamic="true"
+                        data-wa-msg={cls.waMsg}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-impeccable-ignore="hard-offset-shadow"
+                        data-track-cta={`class_${cls.id}`}
+                        class="mt-4 inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[#2D6A1E] px-5 py-3 text-sm font-bold text-white shadow-[0_4px_0_0_#1D4713] transition-[background-color,transform,box-shadow] duration-150 hover:bg-[#225216] active:translate-y-0.5 active:shadow-none"
+                      >
+                        <svg class="h-4 w-4 shrink-0" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                          <path d="M13.5 7.75a5.5 5.5 0 0 1-8.1 4.85L2.5 13.5l.9-2.85A5.5 5.5 0 1 1 13.5 7.75Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                        <span>Coba Gratis Kelas Ini</span>
+                      </a>
+                    </div>
+                  </div>
+                </article>
+              ))
+            }
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: Jalur Langkah Terhubung 01 --- 02 --- 03 -->
+      <section id="coba-gratis" data-track-section="trial_flow" class="seigaiha-paper scroll-mt-20 border-b border-[#E3ECD9] py-14">
+        <div class="mx-auto max-w-5xl px-4 sm:px-6">
+          <div class="max-w-2xl">
+            <h2 class="font-display text-balance text-3xl font-extrabold tracking-tight text-[#1F1D1B] sm:text-4xl">
+              Coba Gratis Dulu, Putuskan Setelah Anak Nyaman
+            </h2>
+            <p class="mt-2 text-sm leading-relaxed text-[#57534E] sm:text-base">
+              Tidak perlu langsung daftar kelas reguler. Lihat dulu apakah anak betah bersama pengajar dan teman barunya di Palembang.
+            </p>
+          </div>
+
+          <!-- Scrollytelling 3-Panel Story -->
+          <div class="mt-10 grid gap-8 lg:grid-cols-12 lg:items-start">
+            <!-- Sticky Visual Story Stage -->
+            <div
+              data-impeccable-ignore="hard-offset-shadow"
+              class="rounded-2xl border-2 border-[#2D6A1E] bg-white p-5 shadow-[0_6px_0_0_#D8E4CF] sm:p-6 lg:sticky lg:top-28 lg:col-span-6"
+            >
+              <div class="flex items-center justify-between gap-3 border-b border-[#E3ECD9] pb-3">
+                <p id="story-stage-label" class="text-xs font-extrabold uppercase tracking-wider text-[#2D6A1E]">
+                  Cerita 01 / 03 · Chat Admin
+                </p>
+                <div role="tablist" aria-label="Pilih adegan cerita coba gratis" class="inline-flex gap-1.5">
+                  <button type="button" data-story-pill="1" aria-selected="true" class="min-h-[36px] min-w-[36px] cursor-pointer rounded-lg border-2 border-[#1F1D1B] bg-[#F5B700] px-2.5 text-xs font-extrabold text-[#1F1D1B] transition">01</button>
+                  <button type="button" data-story-pill="2" aria-selected="false" class="min-h-[36px] min-w-[36px] cursor-pointer rounded-lg border-2 border-[#E3ECD9] bg-[#F0F7EC] px-2.5 text-xs font-bold text-[#1F1D1B] transition hover:bg-[#E2EFE0]">02</button>
+                  <button type="button" data-story-pill="3" aria-selected="false" class="min-h-[36px] min-w-[36px] cursor-pointer rounded-lg border-2 border-[#E3ECD9] bg-[#F0F7EC] px-2.5 text-xs font-bold text-[#1F1D1B] transition hover:bg-[#E2EFE0]">03</button>
+                </div>
+              </div>
+
+              <div class="mt-5 flex min-h-[205px] flex-col justify-center sm:min-h-[185px]">
+                <!-- Scene 1: WhatsApp Chat -->
+                <div data-story-scene="1" class="story-scene-active space-y-3">
+                <div class="ml-auto max-w-[85%] rounded-2xl rounded-br-sm bg-[#2D6A1E] px-4 py-3 text-xs font-medium leading-relaxed text-white sm:text-sm">
+                  "Halo Kak Admin, anakku suka gambar. Boleh ikut sesi Coba Gratis minggu ini?"
+                </div>
+                <div class="mr-auto max-w-[85%] rounded-2xl rounded-bl-sm bg-[#F0F7EC] px-4 py-3 text-xs font-semibold leading-relaxed text-[#1F1D1B] sm:text-sm">
+                  "Boleh banget, Bun! Silakan pilih hari di Center Demang atau Mayor Ruslan, tanpa biaya daftar awal ya."
+                </div>
+                <p class="pt-1 text-xs font-semibold text-[#57534E]">
+                  Cukup 1 chat untuk kunci jadwal anak.
+                </p>
+              </div>
+
+                <!-- Scene 2: Live Sketch in Studio with Yoshiko & Dino -->
+                <div data-story-scene="2" class="hidden">
+                  <div class="flex flex-col items-center rounded-xl bg-[#FAFCF8] px-4 pt-3 pb-4">
+                    <img
+                      src="/images/ohayo-peeking-3.webp"
+                      alt="Ilustrasi Yoshiko memegang palet warna dan dino hijau memegang kuas saat sesi kelas trial"
+                      width="760"
+                      height="529"
+                      loading="lazy"
+                      decoding="async"
+                      class="h-28 w-auto object-contain"
+                    />
+                    <p class="mt-2.5 text-center text-xs font-semibold text-[#1F1D1B] sm:text-sm">
+                      Pengajar mendampingi mulai dari garis dasar &amp; warna, nyaman untuk pemula.
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Scene 3: Finished Artwork & Smile -->
+                <div data-story-scene="3" class="hidden">
+                  <div class="flex flex-col items-center rounded-xl bg-[#FFFDF6] px-4 pt-3 pb-4">
+                    <img
+                      src="/images/ohayo-peeking-2.webp"
+                      alt="Ilustrasi Yoshiko mengacungkan jempol dan dino hijau memegang krayon merah"
+                      width="760"
+                      height="549"
+                      loading="lazy"
+                      decoding="async"
+                      class="h-28 w-auto object-contain"
+                    />
+                    <p class="mt-2.5 text-center text-xs font-semibold text-[#1F1D1B] sm:text-sm">
+                      Anak pulang membawa karya pertamanya. Orang tua putuskan setelah lihat senyumnya!
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Scrollable / Clickable 3 Story Steps -->
+            <ol class="space-y-5 lg:col-span-6 lg:space-y-8">
+              {
+                trialSteps.map((s, idx) => (
+                  <li
+                    data-story-step={String(idx + 1)}
+                    class={`cursor-pointer rounded-2xl border-2 p-5 transition-[border-color,background-color,box-shadow] duration-200 sm:p-6 ${
+                      idx === 0
+                        ? 'border-[#2D6A1E] bg-white'
+                        : 'border-[#E3ECD9] bg-[#FAFCF8] hover:border-[#2D6A1E]/40'
+                    }`}
+                  >
+                    <div class="flex items-start gap-4">
+                      <span class={`font-display inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full ${s.badgeBg} text-sm font-extrabold text-white tabular-nums`}>
+                        {s.step}
+                      </span>
+                      <div>
+                        <h3 class="font-display text-lg font-extrabold text-[#1F1D1B]">
+                          {s.title}
+                        </h3>
+                        <p class="mt-1.5 text-sm leading-relaxed text-[#57534E]">
+                          {s.desc}
+                        </p>
+                      </div>
+                    </div>
+                  </li>
+                ))
+              }
+            </ol>
+          </div>
+
+          <!-- Quick Trial Planner -->
+          <div
+            data-impeccable-ignore="hard-offset-shadow"
+            class="mt-10 rounded-2xl border-2 border-[#D2DFC9] bg-white p-5 shadow-[0_5px_0_0_#D8E4CF] sm:p-7"
+          >
+            <div class="grid gap-6 lg:grid-cols-12 lg:items-center">
+              <div class="space-y-4 lg:col-span-8">
+                <div>
+                  <p class="text-xs font-extrabold uppercase tracking-wider text-[#2D6A1E]">
+                    Simulasi Jadwal Coba Gratis
+                  </p>
+                  <h3 class="font-display mt-1 text-xl font-extrabold text-[#1F1D1B] sm:text-2xl">
+                    Atur Rencana Trial Anak Anda
+                  </h3>
+                </div>
+
+                <div>
+                  <p class="text-xs font-bold text-[#57534E]">1. Pilih waktu yang pas:</p>
+                  <div role="group" aria-label="Pilih waktu coba gratis" class="mt-2 flex flex-wrap gap-2">
+                    <button
+                      type="button"
+                      data-plan-day="weekday"
+                      aria-pressed="true"
+                      class="min-h-[44px] cursor-pointer rounded-xl border-2 border-[#1F1D1B] bg-[#F5B700] px-3.5 py-2 text-xs font-bold text-[#1F1D1B] shadow-[0_3px_0_0_#1F1D1B] transition"
+                    >
+                      Senin–Jumat (Sepulang Sekolah)
+                    </button>
+                    <button
+                      type="button"
+                      data-plan-day="weekend"
+                      aria-pressed="false"
+                      class="min-h-[44px] cursor-pointer rounded-xl border-2 border-[#D2DFC9] bg-white px-3.5 py-2 text-xs font-bold text-[#1F1D1B] transition hover:bg-[#F0F7EC]"
+                    >
+                      Sabtu (Akhir Pekan)
+                    </button>
+                  </div>
+                </div>
+
+                <div>
+                  <p class="text-xs font-bold text-[#57534E]">2. Pilih kelas yang ingin dicoba:</p>
+                  <div role="group" aria-label="Pilih kelas coba gratis" class="mt-2 flex flex-wrap gap-2">
+                    <button
+                      type="button"
+                      data-plan-class="crayon"
+                      aria-pressed="true"
+                      class="min-h-[44px] cursor-pointer rounded-xl border-2 border-[#1F1D1B] bg-[#F5B700] px-3.5 py-2 text-xs font-bold text-[#1F1D1B] shadow-[0_3px_0_0_#1F1D1B] transition"
+                    >
+                      Crayon
+                    </button>
+                    <button
+                      type="button"
+                      data-plan-class="manga"
+                      aria-pressed="false"
+                      class="min-h-[44px] cursor-pointer rounded-xl border-2 border-[#D2DFC9] bg-white px-3.5 py-2 text-xs font-bold text-[#1F1D1B] transition hover:bg-[#F0F7EC]"
+                    >
+                      Manga
+                    </button>
+                    <button
+                      type="button"
+                      data-plan-class="kanvas"
+                      aria-pressed="false"
+                      class="min-h-[44px] cursor-pointer rounded-xl border-2 border-[#D2DFC9] bg-white px-3.5 py-2 text-xs font-bold text-[#1F1D1B] transition hover:bg-[#F0F7EC]"
+                    >
+                      Kanvas
+                    </button>
+                    <button
+                      type="button"
+                      data-plan-class="fashion"
+                      aria-pressed="false"
+                      class="min-h-[44px] cursor-pointer rounded-xl border-2 border-[#D2DFC9] bg-white px-3.5 py-2 text-xs font-bold text-[#1F1D1B] transition hover:bg-[#F0F7EC]"
+                    >
+                      Fashion Design
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="border-t border-[#E3ECD9] pt-5 lg:col-span-4 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-7">
+                <p class="text-xs font-extrabold uppercase tracking-wider text-[#57534E]">
+                  Ringkasan Pilihan Anda
+                </p>
+                <p id="planner-summary" class="mt-2 text-sm font-bold leading-relaxed text-[#1F1D1B]">
+                  Kelas Crayon · Senin–Jumat (Sepulang Sekolah) · Center Demang
+                </p>
+                <div class="mt-2.5 flex items-center gap-2 text-xs">
+                  <span class="font-semibold text-[#57534E]">Ganti center:</span>
+                  <button
+                    type="button"
+                    data-center-choice="demang"
+                    aria-pressed="true"
+                    class="min-h-[34px] cursor-pointer rounded-lg border-2 border-[#1F1D1B] bg-[#F5B700] px-2.5 py-1 text-xs font-bold text-[#1F1D1B] shadow-[0_3px_0_0_#1F1D1B] transition"
+                  >
+                    Demang
+                  </button>
+                  <button
+                    type="button"
+                    data-center-choice="mayor"
+                    aria-pressed="false"
+                    class="min-h-[34px] cursor-pointer rounded-lg border-2 border-[#D2DFC9] bg-white px-2.5 py-1 text-xs font-bold text-[#1F1D1B] transition hover:bg-[#F0F7EC]"
+                  >
+                    Mayor Ruslan
+                  </button>
+                </div>
+                <a
+                  id="planner-wa-cta"
+                  href={waUrl('Halo Kak Admin Center Demang, saya mau jadwalkan sesi COBA GRATIS Kelas Crayon untuk hari Senin–Jumat (sepulang sekolah).')}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-impeccable-ignore="hard-offset-shadow"
+                  data-track-cta="planner_wa"
+                  class="mt-4 inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[#2D6A1E] px-5 py-3 text-sm font-bold text-white shadow-[0_4px_0_0_#1D4713] transition-[background-color,transform,box-shadow] duration-150 hover:bg-[#225216] active:translate-y-0.5 active:shadow-none"
+                >
+                  <svg class="h-4 w-4 shrink-0" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M13.5 7.75a5.5 5.5 0 0 1-8.1 4.85L2.5 13.5l.9-2.85A5.5 5.5 0 1 1 13.5 7.75Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                  <span>Kirim Jadwal via WhatsApp</span>
+                </a>
+                <p class="mt-2 text-xs text-[#57534E]">
+                  Pesan WhatsApp otomatis terisi sesuai pilihan di samping.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 5: Tangga Level Meningkat (Level 1 -> 2 -> 3) -->
+      <section data-track-section="transformation" class="border-b border-[#E3ECD9] bg-[#FFFFFF] py-14">
+        <div class="mx-auto max-w-5xl px-4 sm:px-6">
+          <div class="max-w-2xl">
+            <h2 class="font-display text-balance text-3xl font-extrabold leading-tight text-[#1F1D1B] sm:text-4xl">
+              Perubahan yang Terlihat Saat Anak Dibimbing di Ohayo
+            </h2>
+            <p class="mt-2.5 text-sm leading-relaxed text-[#57534E] sm:text-base">
+              Anak naik tingkat selangkah demi selangkah, terlihat dari hasil karyanya setiap pertemuan dan fokusnya di rumah.
+            </p>
+          </div>
+
+          <div class="mt-10 grid gap-6 lg:grid-cols-3 lg:items-end">
+            {
+              levelSteps.map((step) => (
+                <article
+                  data-impeccable-ignore="hard-offset-shadow"
+                  class={`flex flex-col justify-between rounded-2xl border-2 ${step.borderColor} bg-[#FFFFFF] p-6 ${step.shadowColor} ${step.minHeight}`}
+                >
+                  <div>
+                    <!-- 3-Bar Level Progress Indicator -->
+                    <div class="grid grid-cols-3 gap-1.5" aria-hidden="true">
+                      {[1, 2, 3].map((bar) => (
+                        <span class={`h-1.5 rounded-full ${bar <= step.level ? step.barColor : 'bg-[#E3ECD9]'}`} />
+                      ))}
+                    </div>
+
+                    <p class={`font-display mt-5 text-4xl font-extrabold leading-none tabular-nums ${step.tagColor}`}>
+                      0{step.level}
+                    </p>
+
+                    <p class={`mt-4 text-xs font-extrabold uppercase tracking-wider ${step.tagColor}`}>
+                      {step.tag}
+                    </p>
+                    <h3 class="font-display mt-1 text-xl font-extrabold text-[#1F1D1B]">
+                      {step.title}
+                    </h3>
+                    <p class="mt-2 text-sm leading-relaxed text-[#57534E]">
+                      {step.body}
+                    </p>
+                  </div>
+
+                  <p class="mt-5 border-t border-[#E3ECD9] pt-3 text-xs font-bold text-[#1F1D1B]">
+                    {step.skills}
+                  </p>
+                </article>
+              ))
+            }
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 6: 2 Center Palembang + FAQ -->
+      <section id="center" data-track-section="centers" class="scroll-mt-20 border-b border-[#E3ECD9] bg-[#F7FBF4] py-14">
+        <div class="mx-auto max-w-5xl px-4 sm:px-6">
+          <div class="max-w-2xl">
+            <h2 class="font-display text-balance text-3xl font-extrabold tracking-tight text-[#1F1D1B] sm:text-4xl">
+              2 Center Resmi Ohayo di Palembang
+            </h2>
+            <p class="mt-2 text-sm text-[#57534E] sm:text-base">
+              Pilih lokasi terdekat dari rumah Anda untuk konsultasi jadwal dan sesi Coba Gratis.
+            </p>
+          </div>
+
+          <div class="mt-8 grid gap-7 md:grid-cols-2">
+            {
+              centers.map((c, idx) => (
+                <div
+                  data-center-card={c.id}
+                  data-impeccable-ignore="hard-offset-shadow"
+                  class={`rounded-2xl border-2 bg-white p-6 shadow-[0_5px_0_0_#D8E4CF] transition ${
+                    idx === 0 ? 'border-[#2D6A1E] ring-2 ring-[#2D6A1E]/20' : 'border-[#D2DFC9]'
+                  }`}
+                >
+                  <p class="flex items-start gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#B45309]">
+                    <svg class="mt-0.5 h-3.5 w-3.5 shrink-0" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <path d="M8 14s4.5-4.1 4.5-7.5a4.5 4.5 0 1 0-9 0C3.5 9.9 8 14 8 14Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                      <circle cx="8" cy="6.5" r="1.25" fill="currentColor" />
+                    </svg>
+                    <span>{c.area}</span>
+                  </p>
+                  <h3 class="font-display mt-1.5 text-2xl font-extrabold text-[#1F1D1B]">{c.name}</h3>
+                  <dl class="mt-4 space-y-2 text-sm">
+                    <div class="flex items-center gap-2">
+                      <dt class="text-[#57534E]">Telepon / WA:</dt>
+                      <dd>
+                        <a href={`tel:${c.phoneTel}`} class="font-bold text-[#1F1D1B] tabular-nums underline">
+                          {c.phoneDisplay}
+                        </a>
+                      </dd>
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <dt class="text-[#57534E]">Instagram:</dt>
+                      <dd>
+                        <a href={c.igUrl} target="_blank" rel="noopener noreferrer" class="font-semibold text-[#2D6A1E] underline">
+                          {c.igHandle}
+                        </a>
+                      </dd>
+                    </div>
+                  </dl>
+                  <div class="mt-5 flex flex-wrap items-center gap-3">
+                    <a
+                      href={waUrl(`Halo Kak Admin ${c.name}, saya mau jadwalkan sesi COBA GRATIS untuk anak saya.`, c.waPhone)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      data-track-cta={`center_${c.name.toLowerCase().replace(/\s+/g, '_')}`}
+                      class="inline-flex min-h-[44px] items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-[#2D6A1E] px-5 py-3 text-sm font-bold text-white shadow-[0_3px_0_0_#1D4713] transition hover:bg-[#225216] active:translate-y-0.5 active:shadow-none"
+                    >
+                      <svg class="h-4 w-4 shrink-0" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                        <path d="M13.5 7.75a5.5 5.5 0 0 1-8.1 4.85L2.5 13.5l.9-2.85A5.5 5.5 0 1 1 13.5 7.75Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                      <span>Chat {c.name}</span>
+                    </a>
+                    <a
+                      href={c.mapsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border-2 border-[#D2DFC9] bg-white px-4 py-2.5 text-xs font-bold text-[#1F1D1B] transition hover:bg-[#F0F7EC]"
+                    >
+                      <svg class="h-3.5 w-3.5 shrink-0 text-[#2D6A1E]" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                        <path d="M8 14s4.5-4.1 4.5-7.5a4.5 4.5 0 1 0-9 0C3.5 9.9 8 14 8 14Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                        <circle cx="8" cy="6.5" r="1.25" fill="currentColor" />
+                      </svg>
+                      <span>Petunjuk Arah</span>
+                    </a>
+                  </div>
+                </div>
+              ))
+            }
+          </div>
+
+          <div id="faq" data-track-section="faq" class="scroll-mt-24 mt-14 border-t border-[#D2DFC9] pt-12">
+            <div class="grid gap-8 lg:grid-cols-12">
+              <div class="lg:col-span-4">
+                <h2 class="font-display text-balance text-2xl font-extrabold text-[#1F1D1B] sm:text-3xl">
+                  Pertanyaan Orang Tua
+                </h2>
+                <p class="mt-2 text-sm text-[#57534E]">
+                  Hal yang paling sering ditanyakan sebelum datang ke sesi Coba Gratis di Palembang.
+                </p>
+              </div>
+
+              <div class="divide-y divide-[#D2DFC9] border-y border-[#D2DFC9] lg:col-span-8">
+                {
+                  faqs.map((item, i) => (
+                    <details class="group py-4" open={i === 0}>
+                      <summary class="flex min-h-[44px] cursor-pointer items-center justify-between gap-4 text-left text-base font-bold text-[#1F1D1B]">
+                        <span>{item.q}</span>
+                        <svg
+                          class="h-4 w-4 shrink-0 text-[#2D6A1E] transition-transform duration-200 group-open:rotate-180"
+                          viewBox="0 0 16 16"
+                          fill="none"
+                          aria-hidden="true"
+                        >
+                          <path
+                            d="M4 6l4 4 4-4"
+                            stroke="currentColor"
+                            stroke-width="1.5"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          />
+                        </svg>
+                      </summary>
+                      <p class="faq-answer mt-2.5 max-w-[58ch] text-sm leading-relaxed text-[#57534E]">{item.a}</p>
+                    </details>
+                  ))
+                }
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 7: Contained Sketchbook Invitation Card -->
+      <section data-track-section="final_cta" class="bg-[#FFFFFF] py-14">
+        <div class="mx-auto max-w-5xl px-4 sm:px-6">
+          <div
+            data-impeccable-ignore="hard-offset-shadow"
+            class="dark-surface overflow-hidden rounded-3xl bg-[#2D6A1E] text-white shadow-[0_8px_0_0_#1D4713]"
+          >
+            <div class="flex flex-col items-start justify-between gap-6 p-7 sm:p-10 lg:flex-row lg:items-center">
+              <div class="max-w-xl">
+                <h2 class="font-display text-balance text-2xl font-extrabold tracking-tight sm:text-4xl">
+                  Ajak Anak Mencoba Kelasnya Minggu Ini
+                </h2>
+                <p class="mt-2.5 text-sm leading-relaxed text-white sm:text-base">
+                  Pilih hari yang pas di Center Demang atau Mayor Ruslan Palembang. Biarkan anak menikmati suasana kelasnya dulu sebelum Anda mendaftar.
+                </p>
+                <p class="mt-3 text-xs font-semibold text-white/90">
+                  Tanpa biaya daftar awal · Didampingi pengajar Training Guru Nasional
+                </p>
+              </div>
+
+              <div class="w-full shrink-0 lg:w-auto">
+                <a
+                  href={primaryCtaHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-impeccable-ignore="hard-offset-shadow"
+                  data-wa-dynamic="true"
+                  data-wa-msg="Halo Kak Admin Ohayo Lukis Palembang, saya mau jadwalkan sesi COBA GRATIS untuk anak saya."
+                  data-track-cta="final_primary_wa"
+                  class="inline-flex min-h-[50px] w-full items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-[#F5B700] px-7 py-3.5 text-base font-extrabold text-[#1F1D1B] shadow-[0_4px_0_0_#BA8A00] transition-[background-color,transform,box-shadow] duration-150 ease-out hover:bg-[#E0A700] active:translate-y-0.5 active:shadow-none lg:w-auto"
+                >
+                  <svg class="h-4 w-4 shrink-0" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M13.5 7.75a5.5 5.5 0 0 1-8.1 4.85L2.5 13.5l.9-2.85A5.5 5.5 0 1 1 13.5 7.75Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                  <span>Jadwalkan Coba Gratis</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-[#E3ECD9] bg-[#FAFCF8] py-10 text-xs text-[#57534E]">
+      <div class="mx-auto grid max-w-5xl gap-8 px-4 sm:px-6 md:grid-cols-12">
+        <div class="md:col-span-5">
+          <div class="inline-flex items-baseline gap-2 leading-none select-none">
+            <span class="font-display inline-flex items-baseline text-xl font-extrabold tracking-tight">
+              <span class="text-[#0369A1]">o</span>
+              <span class="text-[#B45309]">h</span>
+              <span class="text-[#D81B60]">a</span>
+              <span class="text-[#2D6A1E]">y</span>
+              <span class="text-[#C43E18]">o</span>
+            </span>
+            <span class="font-display text-sm font-extrabold text-[#1F1D1B]">Drawing School Palembang</span>
+          </div>
+          <p class="mt-2.5 max-w-sm leading-relaxed text-[#57534E]">
+            Bagian dari jaringan 325+ center di 90 kota sejak 2005 dengan kurikulum berijazah internasional Ryoma College Jepang.
+          </p>
+        </div>
+
+        <div class="space-y-2 md:col-span-4">
+          <p class="font-extrabold uppercase tracking-wider text-[#1F1D1B]">2 Center Palembang</p>
+          <p class="leading-relaxed">
+            <strong class="text-[#1F1D1B]">Demang:</strong>{' '}
+            <a href={`tel:${TEL_DEMANG}`} class="font-semibold text-[#1F1D1B] underline">0812-7577-6900</a> ·{' '}
+            <a href="https://www.instagram.com/ohayolukispalembang/" target="_blank" rel="noopener noreferrer" class="font-semibold text-[#2D6A1E] hover:underline">@ohayolukispalembang</a>
+          </p>
+          <p class="leading-relaxed">
+            <strong class="text-[#1F1D1B]">Mayor Ruslan:</strong> Ruko Eminence ·{' '}
+            <a href={`tel:${TEL_MAYOR}`} class="font-semibold text-[#1F1D1B] underline">0821-8305-3800</a> ·{' '}
+            <a href="https://www.instagram.com/ohayo.mayorruslan.palembang/" target="_blank" rel="noopener noreferrer" class="font-semibold text-[#2D6A1E] hover:underline">@ohayo.mayorruslan.palembang</a>
+          </p>
+        </div>
+
+        <div class="space-y-2 md:col-span-3">
+          <p class="font-extrabold uppercase tracking-wider text-[#1F1D1B]">Navigasi &amp; Email</p>
+          <div class="flex flex-wrap gap-x-4 gap-y-1 font-semibold text-[#1F1D1B]">
+            <a href="#kelas" class="hover:text-[#2D6A1E] hover:underline">Pilihan Kelas</a>
+            <a href="#coba-gratis" class="hover:text-[#2D6A1E] hover:underline">Coba Gratis</a>
+            <a href="#faq" class="hover:text-[#2D6A1E] hover:underline">FAQ</a>
+          </div>
+          <p>
+            <a href="mailto:palembang.ohayolukis@gmail.com" class="font-semibold text-[#2D6A1E] underline">
+              palembang.ohayolukis@gmail.com
+            </a>
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Floating Ohayo Radial Brush Back to Top + Bottom Mascot Greeting -->
+    <div class="pointer-events-none fixed right-4 bottom-20 z-50 flex flex-col items-end gap-1 md:bottom-6">
+      <div
+        id="bottom-mascot"
+        aria-hidden="true"
+        class="flex translate-y-3 flex-col items-end opacity-0 transition-[opacity,transform] duration-300 ease-out"
+      >
+        <span class="rounded-xl border-2 border-[#1F1D1B] bg-white px-2.5 py-1 text-xs font-extrabold text-[#1F1D1B] shadow-sm">
+          Sudah di bawah!
+        </span>
+        <img
+          src="/images/ohayo-peeking-2.webp"
+          alt=""
+          width="760"
+          height="549"
+          loading="lazy"
+          decoding="async"
+          class="-mb-1.5 mr-1 h-11 w-auto object-contain drop-shadow-sm"
+        />
+      </div>
+
+      <a
+        id="back-to-top"
+        href="#top"
+        title="Kembali ke atas"
+        aria-label="Kembali ke atas"
+        class="pointer-events-none relative inline-flex h-12 w-12 translate-y-2 items-center justify-center rounded-full bg-white text-[#1F1D1B] opacity-0 shadow-md transition-[opacity,transform] duration-200 ease-out md:h-12 md:w-12"
+      >
+        <svg viewBox="0 0 48 48" class="pointer-events-none absolute inset-0 h-full w-full -rotate-90" aria-hidden="true">
+          <circle cx="24" cy="24" r="21" stroke="#E3ECD9" stroke-width="3.5" fill="none" />
+          <circle
+            id="back-top-ring"
+            cx="24"
+            cy="24"
+            r="21"
+            stroke="#2D6A1E"
+            stroke-width="3.5"
+            stroke-linecap="round"
+            stroke-dasharray="131.95"
+            stroke-dashoffset="131.95"
+            fill="none"
+          />
+        </svg>
+        <span class="inline-flex h-9 w-9 items-center justify-center rounded-full border-2 border-[#1F1D1B] bg-[#F5B700] text-[#1F1D1B] transition hover:bg-[#E0A700]">
+          <svg class="h-4 w-4" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M10 3 6.5 8.5v7.5h7V8.5L10 3Z" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" />
+            <path d="M6.5 9h7M10 3v3" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+          </svg>
+        </span>
+      </a>
+    </div>
+
+    <!-- Sticky Mobile Bar -->
+    <div class="fixed inset-x-0 bottom-0 z-40 border-t border-[#E3ECD9] bg-[#FFFFFF]/95 px-4 pt-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] shadow-[0_-4px_16px_rgba(31,29,27,0.08)] backdrop-blur-sm md:hidden">
+      <div class="flex items-center justify-between gap-3">
+        <div class="min-w-0">
+          <p class="truncate text-xs font-bold text-[#1F1D1B]">Coba Gratis · Palembang</p>
+          <p id="sticky-center-label" class="truncate text-xs text-[#57534E]">Center Demang aktif</p>
+        </div>
+        <a
+          href={primaryCtaHref}
+          data-wa-dynamic="true"
+          data-wa-msg="Halo Kak Admin Ohayo Lukis Palembang, saya mau jadwalkan sesi COBA GRATIS untuk anak saya."
+          target="_blank"
+          rel="noopener noreferrer"
+          data-track-cta="sticky_mobile_wa"
+          class="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-xl bg-[#2D6A1E] px-4 py-2.5 text-xs font-bold text-white shadow-[0_3px_0_0_#1D4713] active:translate-y-0.5 active:shadow-none"
+        >
+          <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M13.5 7.75a5.5 5.5 0 0 1-8.1 4.85L2.5 13.5l.9-2.85A5.5 5.5 0 1 1 13.5 7.75Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>Coba Gratis</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Funnel Tracking + Back to Top -->
+    <script is:inline>
+      (function () {
+        function emit(eventName, payload) {
+          if (typeof window.gtag === 'function') {
+            window.gtag('event', eventName, payload);
+          }
+          if (typeof window.fbq === 'function') {
+            window.fbq('trackCustom', eventName, payload);
+          }
+          if (Array.isArray(window.dataLayer)) {
+            window.dataLayer.push(Object.assign({ event: eventName }, payload));
+          }
+        }
+
+        document.querySelectorAll('[data-track-cta]').forEach(function (el) {
+          el.addEventListener('click', function () {
+            emit('lp_cta_click', {
+              cta_id: el.getAttribute('data-track-cta'),
+              href: el.getAttribute('href'),
+            });
+          });
+        });
+
+        document.querySelectorAll('#faq details').forEach(function (det, idx) {
+          det.addEventListener('toggle', function () {
+            if (det.open) {
+              emit('lp_faq_open', { faq_index: idx + 1 });
+            }
+          });
+        });
+
+        if ('IntersectionObserver' in window) {
+          var seen = {};
+          var navLinks = Array.prototype.slice.call(document.querySelectorAll('[data-nav-link]'));
+          var io = new IntersectionObserver(
+            function (entries) {
+              entries.forEach(function (entry) {
+                var sec = entry.target.getAttribute('data-track-section');
+                if (entry.isIntersecting && sec) {
+                  navLinks.forEach(function (link) {
+                    var isMatch = link.getAttribute('data-nav-link') === sec;
+                    link.classList.toggle('text-[#2D6A1E]', isMatch);
+                    link.classList.toggle('font-bold', isMatch);
+                  });
+                  if (!seen[sec]) {
+                    seen[sec] = true;
+                    emit('lp_section_view', { section: sec });
+                  }
+                }
+              });
+            },
+            { rootMargin: '-20% 0px -60% 0px', threshold: 0 }
+          );
+          document.querySelectorAll('[data-track-section]').forEach(function (s) {
+            io.observe(s);
+          });
+        }
+
+        // 1. Center Demang vs Mayor Ruslan Switcher + Quick Trial Planner
+        var centerPhones = { demang: '6281275776900', mayor: '6282183053800' };
+        var centerNames = { demang: 'Center Demang aktif', mayor: 'Center Mayor Ruslan aktif' };
+        var centerTitleMap = { demang: 'Center Demang', mayor: 'Center Mayor Ruslan' };
+        var dayLabels = { weekday: 'Senin–Jumat (Sepulang Sekolah)', weekend: 'Sabtu (Akhir Pekan)' };
+        var classLabels = { crayon: 'Kelas Crayon', manga: 'Kelas Manga', kanvas: 'Kelas Kanvas', fashion: 'Kelas Fashion Design' };
+        var activeCenter = 'demang';
+        var activeDay = 'weekday';
+        var activePlanClass = 'crayon';
+
+        var centerBtns = Array.prototype.slice.call(document.querySelectorAll('[data-center-choice]'));
+        var dayBtns = Array.prototype.slice.call(document.querySelectorAll('[data-plan-day]'));
+        var planClassBtns = Array.prototype.slice.call(document.querySelectorAll('[data-plan-class]'));
+        var stickyLabel = document.getElementById('sticky-center-label');
+        var plannerSummary = document.getElementById('planner-summary');
+        var plannerCta = document.getElementById('planner-wa-cta');
+
+        function syncDynamicWaLinks() {
+          var phone = centerPhones[activeCenter];
+          document.querySelectorAll('[data-wa-dynamic="true"]').forEach(function (link) {
+            var msg = link.getAttribute('data-wa-msg') || '';
+            link.setAttribute('href', 'https://wa.me/' + phone + '?text=' + encodeURIComponent(msg));
+          });
+          var centerTitle = centerTitleMap[activeCenter];
+          var dayTitle = dayLabels[activeDay];
+          var classTitle = classLabels[activePlanClass];
+          if (plannerSummary) {
+            plannerSummary.textContent = classTitle + ' · ' + dayTitle + ' · ' + centerTitle;
+          }
+          if (plannerCta) {
+            var customMsg =
+              'Halo Kak Admin ' +
+              centerTitle +
+              ', saya mau jadwalkan sesi COBA GRATIS ' +
+              classTitle +
+              ' untuk hari ' +
+              dayTitle +
+              '.';
+            plannerCta.setAttribute('href', 'https://wa.me/' + phone + '?text=' + encodeURIComponent(customMsg));
+          }
+        }
+
+        function setToggleGroup(buttons, attr, activeVal) {
+          buttons.forEach(function (b) {
+            var on = b.getAttribute(attr) === activeVal;
+            b.setAttribute('aria-pressed', on ? 'true' : 'false');
+            b.classList.toggle('border-[#1F1D1B]', on);
+            b.classList.toggle('bg-[#F5B700]', on);
+            b.classList.toggle('shadow-[0_3px_0_0_#1F1D1B]', on);
+            b.classList.toggle('border-[#D2DFC9]', !on);
+            b.classList.toggle('bg-white', !on);
+            b.classList.toggle('hover:bg-[#F0F7EC]', !on);
+          });
+        }
+
+        centerBtns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            activeCenter = btn.getAttribute('data-center-choice') || 'demang';
+            setToggleGroup(centerBtns, 'data-center-choice', activeCenter);
+            document.querySelectorAll('[data-center-card]').forEach(function (card) {
+              var on = card.getAttribute('data-center-card') === activeCenter;
+              card.classList.toggle('border-[#2D6A1E]', on);
+              card.classList.toggle('ring-2', on);
+              card.classList.toggle('ring-[#2D6A1E]/20', on);
+              card.classList.toggle('border-[#D2DFC9]', !on);
+            });
+            if (stickyLabel) stickyLabel.textContent = centerNames[activeCenter];
+            syncDynamicWaLinks();
+            emit('lp_center_select', { center: activeCenter });
+          });
+        });
+
+        dayBtns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            activeDay = btn.getAttribute('data-plan-day') || 'weekday';
+            setToggleGroup(dayBtns, 'data-plan-day', activeDay);
+            syncDynamicWaLinks();
+            emit('lp_trial_plan', { day: activeDay, class_id: activePlanClass, center: activeCenter });
+          });
+        });
+
+        planClassBtns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            activePlanClass = btn.getAttribute('data-plan-class') || 'crayon';
+            setToggleGroup(planClassBtns, 'data-plan-class', activePlanClass);
+            activatePaintTab(activePlanClass, false, true);
+            syncDynamicWaLinks();
+            emit('lp_trial_plan', { day: activeDay, class_id: activePlanClass, center: activeCenter });
+          });
+        });
+
+        // 2. Paintbox Focus Stage Tabs (Color-Coded Active State, synced with Planner)
+        var paintTabs = Array.prototype.slice.call(document.querySelectorAll('[data-paint-tab]'));
+        var paintPanels = Array.prototype.slice.call(document.querySelectorAll('[data-paint-panel]'));
+        var paintThemes = {
+          crayon: ['border-[#C43E18]', 'bg-[#FCE9E2]', 'shadow-[0_3px_0_0_#C43E18]'],
+          manga: ['border-[#0369A1]', 'bg-[#E3F1FB]', 'shadow-[0_3px_0_0_#0369A1]'],
+          kanvas: ['border-[#2D6A1E]', 'bg-[#E6F4DE]', 'shadow-[0_3px_0_0_#2D6A1E]'],
+          fashion: ['border-[#AD1457]', 'bg-[#FCE6F0]', 'shadow-[0_3px_0_0_#AD1457]'],
+        };
+
+        function activatePaintTab(id, moveFocus, skipPlannerSync) {
+          paintTabs.forEach(function (t) {
+            var tabId = t.getAttribute('data-paint-tab') || 'crayon';
+            var active = tabId === id;
+            var activeCls = paintThemes[tabId] || paintThemes.crayon;
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+            t.setAttribute('tabindex', active ? '0' : '-1');
+            activeCls.forEach(function (c) {
+              t.classList.toggle(c, active);
+            });
+            t.classList.toggle('border-[#E3ECD9]', !active);
+            t.classList.toggle('bg-[#FAFCF8]', !active);
+            t.classList.toggle('hover:border-[#2D6A1E]/40', !active);
+            t.classList.toggle('hover:bg-[#F0F7EC]', !active);
+            if (active && moveFocus) t.focus();
+          });
+          paintPanels.forEach(function (p) {
+            p.classList.toggle('hidden', p.getAttribute('data-paint-panel') !== id);
+          });
+          if (!skipPlannerSync && activePlanClass !== id) {
+            activePlanClass = id;
+            setToggleGroup(planClassBtns, 'data-plan-class', activePlanClass);
+            syncDynamicWaLinks();
+          }
+          emit('lp_class_match', { class_id: id });
+        }
+
+        paintTabs.forEach(function (tab, idx) {
+          tab.addEventListener('click', function () {
+            activatePaintTab(tab.getAttribute('data-paint-tab'), false);
+          });
+          tab.addEventListener('keydown', function (e) {
+            var nextIdx = idx;
+            if (e.key === 'ArrowRight') nextIdx = (idx + 1) % paintTabs.length;
+            else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + paintTabs.length) % paintTabs.length;
+            else if (e.key === 'Home') nextIdx = 0;
+            else if (e.key === 'End') nextIdx = paintTabs.length - 1;
+            else return;
+            e.preventDefault();
+            activatePaintTab(paintTabs[nextIdx].getAttribute('data-paint-tab'), true);
+          });
+        });
+
+        // 3. Scrollytelling 3-Panel Story Sync
+        var storyLabels = {
+          '1': 'Cerita 01 / 03 · Chat Admin',
+          '2': 'Cerita 02 / 03 · Kelas Trial',
+          '3': 'Cerita 03 / 03 · Karya Jadi',
+        };
+        var storyStageLabel = document.getElementById('story-stage-label');
+        var storyPills = Array.prototype.slice.call(document.querySelectorAll('[data-story-pill]'));
+        var storyScenes = Array.prototype.slice.call(document.querySelectorAll('[data-story-scene]'));
+        var storySteps = Array.prototype.slice.call(document.querySelectorAll('[data-story-step]'));
+        var currentStory = '1';
+        var manualStoryLockUntil = 0;
+
+        function activateStory(stepNum) {
+          if (currentStory === stepNum && storyStageLabel) return;
+          currentStory = stepNum;
+          if (storyStageLabel && storyLabels[stepNum]) {
+            storyStageLabel.textContent = storyLabels[stepNum];
+          }
+          storyPills.forEach(function (pill) {
+            var on = pill.getAttribute('data-story-pill') === stepNum;
+            pill.setAttribute('aria-selected', on ? 'true' : 'false');
+            pill.classList.toggle('border-[#1F1D1B]', on);
+            pill.classList.toggle('bg-[#F5B700]', on);
+            pill.classList.toggle('font-extrabold', on);
+            pill.classList.toggle('border-[#E3ECD9]', !on);
+            pill.classList.toggle('bg-[#F0F7EC]', !on);
+            pill.classList.toggle('font-bold', !on);
+          });
+          storyScenes.forEach(function (scene) {
+            var on = scene.getAttribute('data-story-scene') === stepNum;
+            scene.classList.toggle('hidden', !on);
+            if (on) {
+              scene.classList.remove('story-scene-active');
+              void scene.offsetWidth;
+              scene.classList.add('story-scene-active');
+            }
+          });
+          storySteps.forEach(function (step) {
+            var on = step.getAttribute('data-story-step') === stepNum;
+            step.classList.toggle('border-[#2D6A1E]', on);
+            step.classList.toggle('bg-white', on);
+            step.classList.toggle('border-[#E3ECD9]', !on);
+            step.classList.toggle('bg-[#FAFCF8]', !on);
+          });
+        }
+
+        storyPills.forEach(function (pill) {
+          pill.addEventListener('click', function () {
+            manualStoryLockUntil = Date.now() + 900;
+            activateStory(pill.getAttribute('data-story-pill') || '1');
+          });
+        });
+        storySteps.forEach(function (step) {
+          step.addEventListener('click', function () {
+            manualStoryLockUntil = Date.now() + 900;
+            activateStory(step.getAttribute('data-story-step') || '1');
+          });
+        });
+
+        if ('IntersectionObserver' in window && storySteps.length) {
+          var storyObserver = new IntersectionObserver(
+            function (entries) {
+              if (Date.now() < manualStoryLockUntil) return;
+              entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                  activateStory(entry.target.getAttribute('data-story-step') || '1');
+                }
+              });
+            },
+            { rootMargin: '-35% 0px -45% 0px', threshold: 0 }
+          );
+          storySteps.forEach(function (step) {
+            storyObserver.observe(step);
+          });
+        }
+
+        // 4. Mascot Speech Bubble + Pose Sync
+        var bubbleStates = [
+          {
+            text: 'Ohayo! Aku Yoshiko, yuk coba gratis',
+            src: '/images/ohayo-peeking.webp',
+            alt: 'Ilustrasi chibi Yoshiko memegang kuas dan maskot dino hijau mengintip di atas kartu studio Ohayo Palembang',
+          },
+          {
+            text: 'Boleh untuk pemula! Klik aku',
+            src: '/images/ohayo-peeking-2.webp',
+            alt: 'Ilustrasi chibi Yoshiko mengacungkan jempol dan dino hijau memegang krayon merah',
+          },
+          {
+            text: 'Pilih Crayon, Manga, atau Kanvas!',
+            src: '/images/ohayo-peeking-3.webp',
+            alt: 'Ilustrasi chibi Yoshiko memegang palet warna dan dino hijau memegang kuas lukis',
+          },
+        ];
+        bubbleStates.slice(1).forEach(function (st) {
+          var pre = new Image();
+          pre.src = st.src;
+        });
+        var bubbleIdx = 0;
+        var bubbleBtn = document.getElementById('mascot-bubble-btn');
+        var bubbleText = document.getElementById('mascot-bubble-text');
+        var mascotImg = document.getElementById('mascot-img');
+        var cycleBubble = function () {
+          bubbleIdx = (bubbleIdx + 1) % bubbleStates.length;
+          var state = bubbleStates[bubbleIdx];
+          if (bubbleText) bubbleText.textContent = state.text;
+          if (mascotImg) {
+            mascotImg.setAttribute('src', state.src);
+            mascotImg.setAttribute('alt', state.alt);
+          }
+          emit('lp_mascot_pose', { pose: bubbleIdx + 1 });
+        };
+        if (bubbleBtn) bubbleBtn.addEventListener('click', cycleBubble);
+        if (mascotImg) mascotImg.addEventListener('click', cycleBubble);
+
+        var menuBtn = document.getElementById('mobile-menu-btn');
+        var mobileMenu = document.getElementById('mobile-menu');
+        var iconOpen = document.getElementById('mobile-menu-icon-open');
+        var iconClose = document.getElementById('mobile-menu-icon-close');
+        if (menuBtn && mobileMenu && iconOpen && iconClose) {
+          var setMenuOpen = function (open) {
+            mobileMenu.classList.toggle('hidden', !open);
+            iconOpen.classList.toggle('hidden', open);
+            iconClose.classList.toggle('hidden', !open);
+            menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+            menuBtn.setAttribute('aria-label', open ? 'Tutup menu navigasi' : 'Buka menu navigasi');
+          };
+          menuBtn.addEventListener('click', function () {
+            var isOpen = menuBtn.getAttribute('aria-expanded') === 'true';
+            setMenuOpen(!isOpen);
+          });
+          document.querySelectorAll('.mobile-menu-link').forEach(function (link) {
+            link.addEventListener('click', function () {
+              setMenuOpen(false);
+            });
+          });
+          document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && menuBtn.getAttribute('aria-expanded') === 'true') {
+              setMenuOpen(false);
+              menuBtn.focus();
+            }
+          });
+        }
+
+        var backBtn = document.getElementById('back-to-top');
+        var backTopRing = document.getElementById('back-top-ring');
+        var bottomMascot = document.getElementById('bottom-mascot');
+        var ringCirc = 131.95;
+        var atBottomShown = false;
+
+        var onScrollUpdate = function () {
+          var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+          var pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
+
+          if (backBtn) {
+            var show = window.scrollY > 360;
+            backBtn.classList.toggle('opacity-0', !show);
+            backBtn.classList.toggle('translate-y-2', !show);
+            backBtn.classList.toggle('pointer-events-none', !show);
+            backBtn.classList.toggle('pointer-events-auto', show);
+          }
+          if (backTopRing) {
+            backTopRing.style.strokeDashoffset = (ringCirc * (1 - pct / 100)).toFixed(2);
+          }
+          if (bottomMascot) {
+            if (pct >= 85) atBottomShown = true;
+            else if (pct < 78) atBottomShown = false;
+            bottomMascot.classList.toggle('opacity-0', !atBottomShown);
+            bottomMascot.classList.toggle('translate-y-3', !atBottomShown);
+          }
+        };
+        if (backBtn) {
+          backBtn.addEventListener('click', function (e) {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        }
+        onScrollUpdate();
+        window.addEventListener('scroll', onScrollUpdate, { passive: true });
+      })();
+    </script>
+  </body>
+</html>
